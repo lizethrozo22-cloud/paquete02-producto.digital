@@ -1,0 +1,63 @@
+from abc import ABC, abstractmethod
+
+
+class FiguraGeometrica(ABC):
+
+    def __init__(self, nombre):
+        self.__nombre = nombre   # atributo privado
+
+    def mostrar_nombre(self):
+        return self.__nombre
+
+    @abstractmethod
+    def calcular_area(self):
+        pass
+
+
+class Circulo(FiguraGeometrica):
+
+    def __init__(self, radio):
+        super().__init__("Círculo")
+        self.radio = radio
+
+    def calcular_area(self):
+        area = 3.1416 * self.radio ** 2
+        return area
+
+
+class Rectangulo(FiguraGeometrica):
+
+    def __init__(self, base, altura):
+        super().__init__("Rectángulo")
+        self.base = base
+        self.altura = altura
+
+    def calcular_area(self):
+        area = self.base * self.altura
+        return area
+
+
+class Triangulo(FiguraGeometrica):
+
+    def __init__(self, base, altura):
+        super().__init__("Triángulo")
+        self.base = base
+        self.altura = altura
+
+    def calcular_area(self):
+        area = (self.base * self.altura) / 2
+        return area
+
+
+# Crear objetos
+
+circulo = Circulo(5)
+rectangulo = Rectangulo(4, 6)
+triangulo = Triangulo(8, 3)
+
+
+# Mostrar resultados
+
+print(circulo.mostrar_nombre(), "-", circulo.calcular_area())
+print(rectangulo.mostrar_nombre(), "-", rectangulo.calcular_area())
+print(triangulo.mostrar_nombre(), "-", triangulo.calcular_area())
