@@ -1,0 +1,51 @@
+"""Crea una clase abstracta FiguraGeometrica con un método abstracto
+ calcular_area()
+ y un método concreto describir() que imprima el tipo de figura.
+  Crea una subclase Circulo que herede de FiguraGeometrica,
+   reciba el atributo radio e implemente calcular_area()
+    usando pi = 3.14. Prueba con radio = 4 y radio = 10."""
+
+from abc import ABC, abstractmethod
+
+
+
+class FiguraGeometrica(ABC):
+    def __init__(self, nombre):
+        self.nombre = nombre
+
+    def Mostrar_nombre(self):
+        return self.nombre
+
+    @abstractmethod
+    def Calcular_area(self):
+        pass
+
+    def Describir(self):
+        print("tipo de figura", self.nombre)
+
+class Circulo(FiguraGeometrica):
+    def __init__(self, radio):
+        super().__init__("Circulo")
+        self.radio = radio
+
+    def Calcular_area(self):
+
+        pi = 3.14
+        area = pi * (self.radio ** 2)
+        return area
+
+Circulo1 = Circulo(4)
+Circulo2 = Circulo(10)
+
+        print("\n--- CIRCULO1 ---")
+        print("nombre:",Circulo1.Mostrar_nombre())
+        Circulo1.Describir()
+        print("area:",Circulo1.Calcular_area())
+
+    #circulo2
+
+        print("\n--- CIRCULO2 ---")
+        print("nombre:",Circulo2.Mostrar_nombre())
+        Circulo2.Describir()
+        print("area:",Circulo2.Calcular_area())
+
